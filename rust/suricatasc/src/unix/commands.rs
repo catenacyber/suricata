@@ -125,9 +125,7 @@ impl<'a> CommandParser<'a> {
                         for arg in &args[i..] {
                             numbers.push(arg.parse::<u16>()?);
                         }
-                        let json: serde_json::Value = numbers.into();
-                        dbg!(json);
-                        panic!();
+                        numbers.into()
                     }
                 };
                 json_args.insert(&spec.name, val);
@@ -200,12 +198,6 @@ fn command_defs() -> Result<HashMap<String, Vec<Argument>>, serde_json::Error> {
 		"type": "string",
             },
             {
-		"name": "continuous",
-		"required": true,
-		"type": "bool",
-		"value": true,
-            },
-            {
 		"name": "tenant",
 		"type": "number",
 		"required": false,
@@ -218,10 +210,27 @@ fn command_defs() -> Result<HashMap<String, Vec<Argument>>, serde_json::Error> {
 	],
 	"shutdown": [],
 	"quit": [],
+	"command-list": [],
+	"help": [],
+	"version": [],
+	"uptime": [],
+	"running-mode": [],
+	"capture-mode": [],
+	"dump-counters": [],
+	"reload-rules": [],
+	"ruleset-reload-rules": [],
+	"ruleset-reload-nonblocking": [],
+	"ruleset-reload-time": [],
+	"ruleset-stats": [],
+	"ruleset-failed-rules": [],
+	"ruleset-profile": [],
+	"ruleset-profile-start": [],
+	"ruleset-profile-stop": [],
 	"pcap-file-number": [],
 	"pcap-file-list": [],
-	"pcap-file-processed": [],
 	"pcap-interrupt": [],
+	"pcap-last-processed": [],
+	"pcap-current": [],
 	"iface-list": [],
 	"iface-stat": [
             {
@@ -230,6 +239,8 @@ fn command_defs() -> Result<HashMap<String, Vec<Argument>>, serde_json::Error> {
 		"type": "string",
             },
 	],
+	"iface-bypassed-stat": [],
+	"ebpf-bypassed-stat": [],
 	"conf-get": [
             {
 		"name": "variable",
@@ -358,6 +369,7 @@ fn command_defs() -> Result<HashMap<String, Vec<Argument>>, serde_json::Error> {
 		"type": "string",
             },
 	],
+	"memcap-list": [],
 	"dataset-add": [
             {
 		"name": "setname",
